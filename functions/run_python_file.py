@@ -1,6 +1,31 @@
 import os
 import subprocess
 
+schema_run_python_file = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "runs a python (.py) file via terminal that is in specified directory relative to the working directory, providing the output of the python code",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path of the python file",
+                },
+                "args": {
+                    "type": "array",
+                    "description": "Arguments to pass into the python file from file_path, defaults to 'None'",
+                    "items": {
+                        "type": "string",
+                    },
+                },
+            },
+            "required": ["file_path"],
+        },
+    },
+}
+
 def run_python_file(working_directory: str, file_path: str, args: list[str] | None = None) -> str:
     try:
         abs_working_dir = os.path.abspath(working_directory)
